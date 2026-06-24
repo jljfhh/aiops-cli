@@ -1,0 +1,72 @@
+# ============================================================
+# aiops-cli 部署配置文件
+# AIOps 智能部署 CLI 工具 - 配置模板
+# ============================================================
+
+# 服务器列表（每台服务器内嵌可部署项目）
+servers:
+  - name: "生产服务器"
+    host: "192.168.1.100"
+    port: 22
+    username: "root"
+    keyFile: "~/.ssh/id_rsa"
+    # 该服务器可部署的项目
+    projects:
+      - name: "web"                      # 项目名称（对应下方全局 projects）
+        remotePath: "/opt/apps/web"       # 该服务器的部署路径
+        desc: "商城前端Web"                 # 项目描述
+      - name: "api"
+        remotePath: "/opt/apps/api"
+        desc: "商城后端API"
+        # 服务器级别的健康检查配置（会覆盖全局配置）
+        healthCheck:
+          enabled: true
+          endpoint: "http://localhost:8080/actuator/health"
+          interval: 5
+          timeout: 300
+          expectedStatus: 200
+
+  - name: "测试服务器"
+    host: "192.168.1.200"
+    port: 22
+    username: "root"
+    keyFile: "~/.ssh/id_rsa"
+    projects:
+      - name: "web"
+        remotePath: "/opt/apps/web"
+        desc: "商城前端Web"
+      - name: "api"
+        remotePath: "/opt/apps/api"
+        desc: "商城后端API"
+
+# 全局项目定义（构建、来源等公共配置，可被多台服务器复用）
+# 服务器 projects 中的 name 会匹配这里的配置，合并 build/source/postDeploy 信息
+projects:
+  - name: "web"
+    type: "frontend"
+    source:
+      localPath: "./dist"
+      gitRepo: "https://git.example.com/web.git"
+    build:
+      installCmd: "npm install"
+      buildCmd: "npm run build"
+      outputDir: "dist"
+    postDeploy: "bash start.sh restart"
+
+  - name: "api"
+    type: "backend"
+    source:
+      localPath: "./target"
+      gitRepo: "https://git.example.com/api.git"
+    build:
+      buildCmd: "mvn clean package -DskipTests"
+      outputDir: "target"
+    postDeploy: "bash start.sh restart"
+    # 全局健康检查配置（可选）
+    # 注意：可以在服务器级别的 projects 中覆盖此配置
+    # healthCheck:
+    #   enabled: true                    # 是否启用健康检查
+    #   endpoint: "http://localhost:8080/actuator/health"  # 健康检查端点
+    #   interval: 5                      # 检查间隔(秒), 默认5秒
+    #   timeout: 300                     # 超时时间(秒), 默认300秒
+    #   expectedStatus: 200              # 期望的HTTP状态码, 默认200

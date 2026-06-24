@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: test-server
+  jmx:
+    enabled: false
+  cloud:
+    nacos:
+      config:
+        server-addr: 10.0.0.15:8848
+        namespace: test-2026
+        prefix: 'test-server'
+        file-extension: yaml
+        contextPath: /nacos
+        username: nacos  #登录到nacos管理平台的用户名
+        password: nacos  #登录到nacos管理平台的密码
+        enabled: true

@@ -1,0 +1,44 @@
+{
+  "name": "aiops-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AIOps 智能部署 CLI 工具，支持交互式选择服务器、项目、编译方式，通过 SSH 远程执行部署",
+  "main": "src/index.js",
+  "bin": {
+    "aiops": "bin/aiops.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cli",
+    "deploy",
+    "aiops",
+    "ssh",
+    "devops"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "cli-table3": "^0.6.5",
+    "commander": "^14.0.3",
+    "inquirer": "^14.0.2",
+    "js-yaml": "^4.2.0",
+    "open": "^11.0.0",
+    "ora": "^9.4.0",
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^5.16.1",
+    "esbuild": "^0.28.1"
+  }
+}
